@@ -3,43 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Token Radar — pre-token protocols ranked by implied launch value</title>
+<meta name="description" content="Token Radar: all 758 snapshot protocols accounted for, pre-token launch candidates ranked by peer-fitted implied value with launch odds, confidence tiers and a farm plan each.">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
 <header class="top">
-  <div class="brand"><span class="dot" aria-hidden="true"></span><h1>TOKEN RADAR</h1><span class="tag">radar-2</span></div>
-  <p class="sub">Which pre-token protocol is worth farming next — and what to do about it.</p>
-  <p class="meta" id="meta">Loading snapshot…</p>
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tagline">Every protocol in the snapshot, accounted for. The ones with no token
+      recorded yet, ranked by what that token would be worth if the record stayed as it is.</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
 </header>
-<nav class="tabs" aria-label="Views">
-  <button id="tab-board" class="tab on" type="button">Pre-token board</button>
-  <button id="tab-live" class="tab" type="button">Live tokens</button>
-</nav>
-<section class="model" id="model-card" aria-label="How the value model works"></section>
-<div class="toolbar" id="toolbar">
-  <label>Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
-  <label>Category <select id="cat"><option value="all">All categories</option></select></label>
-  <label>Chain <select id="chain"><option value="all">All chains</option></select></label>
-  <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
-  <span class="count" id="count"></span>
-</div>
-<main class="layout">
+
+<p class="model-line" id="model-line"></p>
+
+<nav class="tabs" id="tabs" aria-label="Board views"></nav>
+
+<section class="filters" aria-label="Filters">
+  <label class="search">Search
+    <input id="f-search" type="search" placeholder="name or slug" autocomplete="off">
+  </label>
+  <label>Category
+    <select id="f-category"><option value="all">All categories</option></select>
+  </label>
+  <label>Chain
+    <select id="f-chain"><option value="all">All chains</option></select>
+  </label>
+  <label>Confidence
+    <select id="f-confidence">
+      <option value="all">Any confidence</option>
+      <option>High</option><option>Medium</option><option>Low</option><option>Observed</option>
+    </select>
+  </label>
+  <label class="check">
+    <input id="f-early" type="checkbox"> Early only (TVL under the watchlist floor)
+  </label>
+  <span class="showing" id="showing"></span>
+</section>
+
+<main>
   <div class="table-wrap">
-    <table id="board" aria-label="Ranked board">
-      <thead><tr>
-        <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
-        <th data-sort="chains">Chains</th><th data-sort="tvl_usd" class="num">TVL</th>
-        <th data-sort="change_7d" class="num">7d</th><th data-sort="age_days" class="num">No-token age</th>
-        <th data-sort="implied_value_usd" class="num">Implied value</th>
-      </tr></thead>
+    <table id="board">
+      <thead><tr id="head-row"></tr></thead>
       <tbody id="rows"></tbody>
     </table>
-    <p class="hint" id="hint"></p>
+    <p class="empty" id="empty" hidden>No protocols match these filters. Loosen one and the radar fills back in.</p>
   </div>
-  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+
+  <section class="method" id="method" aria-label="How the model works"></section>
 </main>
-<footer class="foot" id="foot"></footer>
+
+<aside class="drawer" id="drawer" aria-label="Protocol detail" hidden>
+  <button class="close" id="drawer-close" aria-label="Close detail">&times;</button>
+  <div id="drawer-body"></div>
+</aside>
+<div class="scrim" id="scrim" hidden></div>
+
+<footer>
+  <p>Implied value is this entry's model claim, derived from the snapshot's own figures; it is not a
+  prediction that a token will launch, and not financial advice. A protocol that records no token
+  in the snapshot may still have one its DefiLlama record does not carry. Farm plans are starting
+  points with planning-budget costs: check each protocol's own terms before putting money in.</p>
+</footer>
+
 <script src="../data.js"></script>
 <script src="app.js"></script>
 </body>
